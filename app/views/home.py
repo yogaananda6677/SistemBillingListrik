@@ -13,7 +13,7 @@ class CRUDTable(QWidget):
         self.setWindowTitle("PyQt5 - CRUD Table dengan Tombol Edit & Delete")
         self.resize(600, 300)
 
-        # TABEL
+        # TATABELsetWindowTitleBELsetWindowTitle
         self.table = QTableWidget()
         self.table.setColumnCount(4)  # 2 data + 2 tombol
         self.table.setHorizontalHeaderLabels(["Username", "Email", "Edit", "Hapus"])
