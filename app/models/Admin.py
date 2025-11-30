@@ -18,7 +18,6 @@ class Admin(User):
             id_user = super().insert_data()
             cursor = Database.get_cursor()
             sql = "INSERT INTO admin (id_user, jabatan) VALUES (%s, %s)"
-            print("id_user admin" , self.id_user)
             val = (id_user, self.jabatan)
             cursor.execute(sql, val)
             Database.commit()
@@ -76,5 +75,4 @@ class Admin(User):
         )
         obj.id_user = data["id_users"]
         return obj
-        
         

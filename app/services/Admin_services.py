@@ -50,6 +50,6 @@ class AdminServices:
         return AdminC.delete_data()
 
 # print(AdminServices.find_admin_by_username('yoga123'))
-# AdminServices.create_admin('yoga123' , 'yoga' , 'yoga ananda' , 'yoga@gmail ooioi' , 'admin' , 'pegawai')
+# AdminServices.create_admin('yoga12121212' , 'yoga' , 'yoga ananda' , 'yoga@gmail ooioi' , 'admin' , 'pegawai')
 # AdminServices.update_admin('yoga123' , 'della' , 'yoga ganteng' , 'della@gmail ooioi'  , 'boss')
-AdminServices.delete_admin('yoga123')
+# AdminServices.delete_admin('yoga123')

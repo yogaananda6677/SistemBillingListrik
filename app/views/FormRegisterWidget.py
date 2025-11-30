@@ -12,5 +12,6 @@ class FormRegister(QWidget):
             "role": self.ui.PickRole.currentText(),
             "nama": self.ui.InNama.text(),
             "email": self.ui.InEmail.text(),
+            "username": self.ui.InUsername.text(),
             "password": self.ui.InPassword.text()
         }

@@ -8,8 +8,14 @@ from models.Pelanggan_subsidi import PelangganSubsidi
 
 class PelangganSubsidiServices:
     @staticmethod
-    def create_pelanggan_subsidi(username, password, nama, email, role, id_daya, diskon):
-        pelanggan_subsidi = PelangganSubsidiServices(username, password, nama, email, role, id_daya, "subsidi", id_daya, diskon)
+    def create_pelanggan_subsidi(username, password, nama, email, role, id_daya):
+        diskonDict = PelangganSubsidiServices.CreatePickDiskon(id_daya)
+                # Safe handling
+        if diskonDict is None:
+            diskon = 0
+        else:
+            diskon = diskonDict.get('id_diskon', 0) or 0
+        pelanggan_subsidi = PelangganSubsidi(username, password, nama, email, role, id_daya, "subsidi", id_daya, diskon)
         pelanggan_insert = pelanggan_subsidi.insert_data()
         return pelanggan_insert
     
@@ -27,6 +33,17 @@ class PelangganSubsidiServices:
         except Exception as e:
             print("Error fetching pelanggan subsidi:", e)
             return None
+        
+    @staticmethod
+    def CreatePickDiskon(id_daya):
+        cursor = Database.get_cursor()
+        sql = "SELECT id_diskon FROM diskon WHERE id_daya = %s"
+        val = (id_daya , )
+        cursor.execute(sql, val)
+        result = cursor.fetchone()
+        return result
+
+
         
 
     @staticmethod

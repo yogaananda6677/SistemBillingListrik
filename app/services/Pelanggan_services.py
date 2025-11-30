@@ -34,5 +34,13 @@ class PelangganServices:
     def get_id_pelanggan_id_daya(username):
         data = PelangganServices.find_pelanggan_by_username(username)
         return data['id_pelanggan'], data['id_daya']
+    
+    @staticmethod
+    def cek_jenis_pelanggan(jenis_pelanggan):
+        if jenis_pelanggan == 'subsidi':
+            return True
+        elif jenis_pelanggan == 'non-subsidi':
+            return False
+
 
 

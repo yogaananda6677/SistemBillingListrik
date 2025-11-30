@@ -8,10 +8,34 @@ from models.Pelanggan_non_subsidi import PelangganNonSubsidi
 
 class PelangganNonSubsidiServices:
     @staticmethod
-    def create_pelanggan_non_subsidi(username, password, nama, email, role, id_daya, pajak):
-        pelanggan_non_subsidi = PelangganNonSubsidi(username, password, nama, email, role, id_daya, "non_subsidi", id_daya, pajak)
+    def create_pelanggan_non_subsidi(username, password, nama, email, role, id_daya):
+
+        pajakDict = PelangganNonSubsidiServices.CreatePickPajak(id_daya)
+                # Safe handling
+        if pajakDict is None:
+            pajak = 0
+        else:
+            pajak = pajakDict.get('id_pajak', 0) or 0
+
+        pelanggan_non_subsidi = PelangganNonSubsidi(username, password, nama, email, role, id_daya, "non-subsidi", id_daya, pajak)
         pelanggan_insert = pelanggan_non_subsidi.insert_data()
         return pelanggan_insert
+    
+
+
+    
+    @staticmethod
+    def CreatePickPajak(id_daya):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_pajak FROM pajak WHERE id_daya = %s"
+            val = (id_daya,)
+            cursor.execute(sql, val)
+            result = cursor.fetchone()
+            return result
+        except Exception as e:
+            print("Error fetching id_pajak:", e)
+            return None
     
     @staticmethod
     def get_all_pelanggan_non_subsidi():

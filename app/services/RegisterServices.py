@@ -22,12 +22,15 @@ class RegisterService:
             "role": role
         })
 
+
     def set_additional_data(self, **kwargs):
         """
         Menyimpan data tambahan dari form lanjutan
         Contoh: daya_listrik, alamat, dsb
         """
         self.data.update(kwargs)
+
+    
 
     def get_all_data(self):
         """

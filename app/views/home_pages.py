@@ -13,6 +13,8 @@ sys.path.append(BASE_DIR)
 
 from PyQt5 import QtCore, QtGui, QtWidgets
 from controllers.RegisterController import RegisterController
+from controllers.LoginController import LoginController
+from app.views.form_login import Ui_Form as FormLogin
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -148,10 +150,18 @@ class Ui_MainWindow(object):
         self.retranslateUi(MainWindow)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
-        # show button login and register
-        # self.BtnLogin.clicked.connect()
-        self.controller = RegisterController()
-        self.BtnRegister.clicked.connect(self.controller.start)
+        # # show button login and register
+        # # self.BtnLogin.clicked.connect()
+        # self.controller = RegisterController()
+        # self.BtnRegister.clicked.connect(self.controller.start)
+
+        # Controllers
+        # self.register_controller = RegisterController()
+        # self.login_controller = LoginController()
+
+        # # Connect Buttons
+        # self.BtnRegister.clicked.connect(self.register_controller.start)
+        # self.BtnLogin.clicked.connect(self.login_controller.start)
 
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate

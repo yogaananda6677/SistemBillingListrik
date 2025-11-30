@@ -8,7 +8,7 @@ from app.models.User import User
 
 
 class Pelanggan(User):
-    def __init__(self, username, password, nama, email, role, id_daya, jenis_pelanggan, kwh_terakhir):
+    def __init__(self, username, password, nama, email, role, id_daya, jenis_pelanggan="non-subsidi", kwh_terakhir=0):
         super().__init__(username, password, nama, email, role)
         self.id_daya = id_daya
         self.jenis_pelanggan = jenis_pelanggan
@@ -66,5 +66,4 @@ class Pelanggan(User):
         except Exception as e:
             print("Error fetch pelanggan:", e)
             return None
-        
 

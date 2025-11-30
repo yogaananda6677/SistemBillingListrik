@@ -13,6 +13,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+from app.models.Daya import Daya
 
 
 class Ui_Form(object):
@@ -85,9 +86,14 @@ class Ui_Form(object):
         self.Registration_label.setFont(font)
         self.Registration_label.setMouseTracking(True)
         self.Registration_label.setObjectName("Registration_label")
+        
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)
+
+        # comboBox
+        self.getDaya()
+        self.getJenisPelanggan()
 
     def retranslateUi(self, Form):
         _translate = QtCore.QCoreApplication.translate
@@ -97,6 +103,16 @@ class Ui_Form(object):
         self.BtnBack.setText(_translate("Form", "Back"))
         self.BtnSubmit.setText(_translate("Form", "Submit"))
         self.Registration_label.setText(_translate("Form", "Registration Pelanggan"))
+
+    def getDaya(self):
+        data = Daya.select_all()
+        for d in data:
+            label = f"{d['daya']} - {d['jenis_daya']}"  # tampil di combobox
+            self.PickRole_3.addItem(label, d['id_daya'])  # id disimpan sebagai userData
+
+    def getJenisPelanggan(self):
+        data = ['subsidi', 'non-subsidi']
+        self.PickRole.addItems(data)
 
 
 if __name__ == "__main__":

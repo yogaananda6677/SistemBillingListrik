@@ -27,7 +27,6 @@ class UserServices:
     @staticmethod
     def login(username, password):
         data = UserServices.find_by_username(username)
-        print(data)
         if not data:
             return None
         
@@ -35,7 +34,9 @@ class UserServices:
         if password_database == password:
             user = User.from_database(data)
             Session.login(user)
-            return True
+            return user
+        else:
+            return None
         
         # print(Session.get_user())
 
@@ -54,4 +55,3 @@ class UserServices:
         
 # test = UserServices.find_by_username("test4")
 # print(test)
-UserServices.login('test4' , 'pass123')

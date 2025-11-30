@@ -130,9 +130,10 @@ class Ui_Form(object):
 
         self.retranslateUi(Form)
         QtCore.QMetaObject.connectSlotsByName(Form)
-
+        self.getRole()
         # aksi button register
         self.BtnBack.clicked.connect(Form.close)
+    
 
 
     def retranslateUi(self, Form):
@@ -146,6 +147,10 @@ class Ui_Form(object):
         self.Registration_label.setText(_translate("Form", "Registration"))
         self.BtnSubmit.setText(_translate("Form", "Submit"))
         self.BtnBack.setText(_translate("Form", "Back"))
+
+    def getRole(self):
+        data = ['admin' , 'pelanggan']
+        self.PickRole.addItems(data)
 
 
     def registeration(self):
