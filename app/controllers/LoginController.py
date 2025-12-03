@@ -7,6 +7,7 @@ from app.views.FormLoginWidget import FormLogin
 from app.services.User_Services import UserServices
 from PyQt5.QtWidgets import QMessageBox
 from app.controllers.DashboardPelangganController import DashboardPelangganController
+from app.controllers.DashboardAdminController import DashboardAdminController
 
 class LoginController:
     def __init__(self, home_window):
@@ -34,11 +35,9 @@ class LoginController:
 
     def open_dashboard(self, role):
         if role == "admin":
-            pass
-            # from app.controllers.AdminController import AdminController
-            # admin = AdminController()
-
-            # admin.start()
+            self.dashboardAdmin = DashboardAdminController(self.home)
+            self.dashboardAdmin.start()
+            self.form.close()
         else:
             self.dashboardPelanggan = DashboardPelangganController(self.home)
             self.dashboardPelanggan.start()

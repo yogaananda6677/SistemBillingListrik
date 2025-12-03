@@ -27,5 +27,5 @@ class HomePageController:
 
 
     def go_register(self):
-        self.register_controller = RegisterController()
+        self.register_controller = RegisterController(self.window)
         self.register_controller.start()

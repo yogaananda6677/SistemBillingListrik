@@ -260,7 +260,7 @@ color: rgb(255, 255, 255);</string>
      <string>Bayar Tagihan</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="BtnPerubahan">
+   <widget class="QPushButton" name="BtnRiwayatPembayaran">
     <property name="geometry">
      <rect>
       <x>70</x>
@@ -287,7 +287,7 @@ background-color: rgb(153, 193, 241);
 color: rgb(255, 255, 255);</string>
     </property>
     <property name="text">
-     <string>Ajukan Perubahan</string>
+     <string>Riwayat Pembayaran</string>
     </property>
    </widget>
   </widget>

@@ -56,14 +56,14 @@ class Pelanggan(User):
             print("error saat delete pelanggan" , e)
             return False
         
-    @classmethod
-    def fetch_all(cls):
-        """Ambil semua pelanggan"""
-        try:
-            cursor = Database.get_cursor()
-            cursor.execute("SELECT * FROM pelanggan")
-            return cursor.fetchall()
-        except Exception as e:
-            print("Error fetch pelanggan:", e)
-            return None
+    # @classmethod
+    # def fetch_all(cls):
+    #     """Ambil semua pelanggan"""
+    #     try:
+    #         cursor = Database.get_cursor()
+    #         cursor.execute("SELECT * FROM pelanggan")
+    #         return cursor.fetchall()
+    #     except Exception as e:
+    #         print("Error fetch pelanggan:", e)
+    #         return None
 

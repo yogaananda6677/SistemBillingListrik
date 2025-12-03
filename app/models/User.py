@@ -53,15 +53,15 @@ class User:
             print("delete data user gagal" , e)
             return False
         
-    @classmethod
-    def fetch_all_users(cls):
-        try:
-            cursor = Database.get_cursor()
-            cursor.execute("SELECT * FROM users")
-            result = cursor.fetchall()
-            return result
-        except :
-            return None
+    # @classmethod
+    # def fetch_all_users(cls):
+    #     try:
+    #         cursor = Database.get_cursor()
+    #         cursor.execute("SELECT * FROM users")
+    #         result = cursor.fetchall()
+    #         return result
+    #     except :
+    #         return None
         
     @classmethod
     def from_database(cls, data):

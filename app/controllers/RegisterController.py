@@ -2,7 +2,6 @@ import sys, os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(BASE_DIR)
-# from PyQt5.QtWidgets import QWidget
 from app.views.form_register import Ui_Form as FormRegister
 from app.views.form_register_pelanggan import Ui_Form as FormRegisterPelanggan
 from app.services.RegisterServices import RegisterService
@@ -13,10 +12,12 @@ from app.services.Pelanggan_subsidi_services import PelangganSubsidiServices
 from app.services.Pelanggan_non_subsidi_services import PelangganNonSubsidiServices
 from app.services.Admin_services import AdminServices
 from app.views.FormLoginWidget import FormLogin
+from app.controllers.LoginController import LoginController
 
 class RegisterController:
-    def __init__(self):
+    def __init__(self, home_window):
         self.service = RegisterService()
+        self.window = home_window
 
     def start(self):
         self.form1 = FormRegister()
@@ -72,8 +73,12 @@ class RegisterController:
         self.form1.close()
 
         # tampilkan form login
-        self.login = FormLogin()
-        self.login.show()
+        self.go_login()
+
+    def go_login(self):
+        self.login_controller = LoginController(self.window)
+        self.login_controller.start()
+
 
 
     def savePelanggan(self):
@@ -103,5 +108,4 @@ class RegisterController:
         self.form2.close()
 
         # tampilkan form login
-        self.login = FormLogin()
-        self.login.show()
+        self.go_login()

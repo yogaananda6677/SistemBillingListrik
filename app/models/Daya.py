@@ -58,3 +58,13 @@ class Daya:
             return None
 
 
+    @staticmethod
+    def select_by_jenis(jenis):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT * FROM daya WHERE jenis_daya = %s"
+            cursor.execute(sql, (jenis,))
+            return cursor.fetchall()
+        except Exception as e:
+            print("Error fetching daya filtered:", e)
+            return []

@@ -92,7 +92,7 @@ class Ui_Form(object):
         QtCore.QMetaObject.connectSlotsByName(Form)
 
         # comboBox
-        self.getDaya()
+        # self.getDaya()
         self.getJenisPelanggan()
 
     def retranslateUi(self, Form):
@@ -104,14 +104,10 @@ class Ui_Form(object):
         self.BtnSubmit.setText(_translate("Form", "Submit"))
         self.Registration_label.setText(_translate("Form", "Registration Pelanggan"))
 
-    def getDaya(self):
-        data = Daya.select_all()
-        for d in data:
-            label = f"{d['daya']} - {d['jenis_daya']}"  # tampil di combobox
-            self.PickRole_3.addItem(label, d['id_daya'])  # id disimpan sebagai userData
 
     def getJenisPelanggan(self):
-        data = ['subsidi', 'non-subsidi']
+        self.PickRole.clear()
+        data = ['subsidi' , 'non-subsidi']
         self.PickRole.addItems(data)
 
 
