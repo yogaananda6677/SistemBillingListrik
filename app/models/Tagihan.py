@@ -10,11 +10,11 @@ from app.database.connector import Database
 
 class Tagihan:
     @staticmethod
-    def insert_data(id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan, total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan):
+    def insert_data(id_pelanggan, kwh_awal, kwh_terakhir, tagihan, total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan):
         try:
             cursor = Database.get_cursor()
-            sql = "INSERT INTO tagihan (id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
-            val = (id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan)
+            sql = "INSERT INTO tagihan (id_pelanggan, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+            val = (id_pelanggan, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan)
             cursor.execute(sql, val)
             Database.commit()
             return True
@@ -23,13 +23,15 @@ class Tagihan:
             return None
         
     @staticmethod
-    def update_data(id_tagihan, id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan):
+    def update_data(id_tagihan, bulan, tahun):
         try:
             cursor = Database.get_cursor()
-            sql = """UPDATE tagihan 
-                    SET id_pelanggan = %s, id_tarif = %s, kwh_awal = %s, kwh_terakhir = %s, tagihan = %s, total_pajak = %s, total_diskon = %s, total_tagihan = %s, bulan = %s, tahun = %s, status_tagihan = %s
-                    WHERE id_tagihan = %s"""
-            cursor.execute(sql, (id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan,total_pajak, total_diskon, total_tagihan, bulan, tahun, status_tagihan, id_tagihan))   
+            sql = """
+                UPDATE tagihan 
+                SET bulan = %s, tahun = %s
+                WHERE id_tagihan = %s
+            """
+            cursor.execute(sql, (bulan, tahun, id_tagihan))   
             Database.commit()
 
             return cursor.rowcount > 0  # True jika ada row yang ter-update
@@ -146,4 +148,32 @@ class Tagihan:
             traceback.print_exc()
             return []
     
+    @staticmethod
+    def ViewtagihanPelanggan(id_pelanggan):
+        try:
+            cursor = Database.get_cursor()
+            sql = """
+                 SELECT 
+                    t.id_tagihan,
+                    CONCAT(d.daya, ' - ', d.jenis_daya, " / Rp. ", tl.hargaPerKwh) AS tarif,
+                    t.kwh_awal,
+                    t.kwh_terakhir,
+                    t.total_tagihan,
+                    t.total_pajak,
+                    t.bulan,
+                    t.tahun,
+                    t.status_tagihan
+                FROM tagihan t
+                JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan
+                JOIN daya d ON p.id_daya = d.id_daya          -- Ambil Daya milik Pelanggan
+                JOIN tarif_listrik tl ON d.id_daya = tl.id_daya -- Ambil Tarif berdasarkan Daya tersebut
+                WHERE 
+                    t.id_pelanggan = %s AND
+                    t.status_tagihan = 'belum bayar'
+            """
+            cursor.execute(sql, (id_pelanggan,))
+            return cursor.fetchall()
+        except Exception as e:
 
+            print("Error fetching tagihan pelanggan:", e)
+            return None

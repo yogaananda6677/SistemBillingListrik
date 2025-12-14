@@ -149,24 +149,24 @@ class Ui_Form(object):
         self.BtnBack.setText(_translate("Form", "Back"))
 
     def getRole(self):
-        data = ['admin' , 'pelanggan']
+        data = ['pelanggan']
         self.PickRole.addItems(data)
 
 
-    def registeration(self):
-        nama = self.InNama.text()
-        email = self.InEmail.text()
-        username = self.InUsername.text()
-        password = self.InPassword.text()
-        role = self.PickRole.currentText()
+    # def registeration(self):
+    #     nama = self.InNama.text()
+    #     email = self.InEmail.text()
+    #     username = self.InUsername.text()
+    #     password = self.InPassword.text()
+    #     role = self.PickRole.currentText()
 
-    def get_basic_data(self):
-        return {
-            "role": self.ui.cmbRole.currentText(),
-            "nama": self.ui.txtNama.text(),
-            "email": self.ui.txtEmail.text(),
-            "password": self.ui.txtPassword.text()
-        }
+    # def get_basic_data(self):
+    #     return {
+    #         "role": self.ui.cmbRole.currentText(),
+    #         "nama": self.ui.txtNama.text(),
+    #         "email": self.ui.txtEmail.text(),
+    #         "password": self.ui.txtPassword.text()
+    #     }
 
 
 

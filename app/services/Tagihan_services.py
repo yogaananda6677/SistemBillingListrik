@@ -11,20 +11,24 @@ from services.Tarif_listrik_services import TarifListrikServices
 from services.Pajak_services import PajakServices
 from services.Diskon_services import DiskonServices as DiskonServices 
 from app.database.connector import Database
+import random
 
 
 
 class Tagihan_services:
     @staticmethod
-    def create_tagihan(username, kwh_awal, InBulan , InTahun):
+    def create_tagihan(username, InBulan , InTahun):
 
         id_pelanggan, id_daya = PelangganServices.get_id_pelanggan_id_daya(username)
         kwh_terakhir = PelangganServices.get_kwh_terakhir(username)
         tarif = TarifListrikServices.get_nominal_tarif(id_daya) or 0
-        id_tarif = tarif['id_tarif']
+
+        kwh_awal = Tagihan_services.create_kwh_terakhir_random(kwh_terakhir)
 
         id_pajak = PelangganNonSubsidiServices.get_pajak(username) or 0
         id_diskon = PelangganSubsidiServices.get_diskon(username) or 0
+
+        # kwh_terakhir = Tagihan_services.create_kwh_terakhir_random(kwh_terakhir)
 
         nominal_pajak = PajakServices.get_nominal_pajak(id_pajak)
         if nominal_pajak is None:
@@ -43,12 +47,22 @@ class Tagihan_services:
         tahun = InTahun
         status_tagihan = "belum bayar"
 
-        Tagihan.insert_data(id_pelanggan, id_tarif, kwh_awal, kwh_terakhir, tagihan, pajak, diskon, total_tagihan, bulan, tahun, status_tagihan)
+        Tagihan.insert_data(id_pelanggan, kwh_awal, kwh_terakhir, tagihan, pajak, diskon, total_tagihan, bulan, tahun, status_tagihan)
         Tagihan_services.updateKwhPraTagihan(id_pelanggan, kwh_awal)
 
-
-
     
+    
+
+    @staticmethod
+    def generate_all_tagihan(bulan, tahun):
+        dataUsername = Tagihan_services.get_username_pelanggan_for_create_tagihan()
+
+        for row in dataUsername:
+            username = row["username"]
+            Tagihan_services.create_tagihan(username, bulan, tahun)
+
+        print("SUCCESS: Semua tagihan berhasil digenerate!")
+
     @staticmethod
     def hitungKwh(kwh_awal, kwh_terakhir):
         return kwh_terakhir - kwh_awal
@@ -81,14 +95,13 @@ class Tagihan_services:
             print("Error updating kwh_terakhir:", e)
             return False
         
-    # @staticmethod
-    # def cek_kwh_terakhir(username):
-    #     try:
-    #         data = PelangganServices.find_pelanggan_by_username(username)
-    #         return int(data['kwh_terakhir'])
-    #     except Exception as e:
-    #         print("Error checking kwh_terakhir:", e)
-    #         return None
+
+    @staticmethod
+    def create_kwh_terakhir_random(kwh_awal):
+        random_angka = random.randint(50, 200)
+        kwh_terakhir = kwh_awal + random_angka
+        return kwh_terakhir
+
         
     @staticmethod
     def cek_kwh_terakhir(username):
@@ -107,12 +120,25 @@ class Tagihan_services:
         except Exception as e:
             print("Error checking kwh_terakhir:", e)
             return None
+        
+    @staticmethod
+    def get_data_for_update(id_tagihan):
+        try:
+            cursor = Database.get_cursor()
+            sql = """SELECT kwh_terakhir, bulan, tahun FROM tagihan WHERE id_tagihan=%s"""
+            val = (id_tagihan, )
+            cursor.execute(sql, val)
+            Database.commit()
+            result = cursor.fetchone()
+            return result
+        except Exception as e:
+            print("Error select get_data_update:", e)
+            return None
+        
     
     @staticmethod
     def get_all_tagihan(username="", status="", bulan="", tahun=""):
         """Mengambil semua data tagihan dengan filter"""
-        print(f"\n[TAGIHAN_SERVICES] get_all_tagihan() called")
-        print(f"  Parameters: username='{username}', status='{status}', bulan='{bulan}', tahun='{tahun}'")
         
         try:
             cursor = Database.get_cursor()
@@ -135,7 +161,7 @@ class Tagihan_services:
                 FROM tagihan t
                 JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan
                 JOIN users u ON p.id_user = u.id_users
-                JOIN tarif_listrik tl ON t.id_tarif = tl.id_tarif
+                JOIN tarif_listrik tl ON p.id_daya = tl.id_daya
                 JOIN daya d ON tl.id_daya = d.id_daya
                 WHERE 1=1
             """
@@ -161,20 +187,16 @@ class Tagihan_services:
             
             query += " ORDER BY t.tahun DESC, t.bulan DESC"
             
-            print(f"\n  Query: {query}")
-            print(f"  Params: {params}")
+        
             
             # Execute query
             cursor.execute(query, tuple(params))
             
             # Get results - SUDAH DICTIONARY!
             results = cursor.fetchall()
-            print(f"  Number of rows: {len(results)}")
             
             if results and len(results) > 0:
-                print(f"  First row: {results[0]}")
-                print(f"  Type: {type(results[0])}")
-                print(f"  Keys: {list(results[0].keys())}")
+                pass
             
             # LANGSUNG RETURN, TIDAK PERLU KONVERSI LAGI!
             return results
@@ -200,9 +222,51 @@ class Tagihan_services:
             Database.rollback()
             return False
         
+    @staticmethod
+    def get_username_pelanggan_for_create_tagihan():
+        try:
+            cursor = Database.get_cursor()
+            query = "SELECT username FROM users WHERE role = 'pelanggan'"
+            cursor.execute(query)
+            Database.commit()
+            result = cursor.fetchall()
+            return result
+        except Exception as e:
+            print("Error select get_username_pelanggan_for_create_tagihan:", e)
+            return False
 
-# data = Tagihan_services.cek_kwh_terakhir("yogaananda22")
-# print(data)
+    @staticmethod
+    def tagihan_verivikasi(bulan, tahun):
+        try:
+            cursor = Database.get_cursor()
+            query = """
+                SELECT id_tagihan FROM tagihan WHERE bulan = %s AND tahun = %s
+            """
+            val = (bulan, tahun)
+            cursor.execute(query, val)
+            Database.commit()
+            result = cursor.fetchone()
+            return result
+        except Exception as e:
+            print("Error select tagihan_verivikasi:", e)
+            return None
+        
+    @staticmethod
+    def tagihan_verivikasi_update(bulan, tahun, username):
+        try:
+            cursor = Database.get_cursor()
+            query = """
+                SELECT u.username, t.id_tagihan, t.tahun, t.bulan
+                FROM tagihan t
+                JOIN pelanggan p ON t.id_pelanggan = p.id_pelanggan
+                JOIN users u ON p.id_user = u.id_users
+                WHERE t.tahun = %s AND t.bulan = %s AND u.username = %s
+            """
+            val = (tahun, bulan, username)  # Perhatikan urutan, harus sama dengan placeholder
+            cursor.execute(query, val)
+            result = cursor.fetchone()
+            return result
+        except Exception as e:
+            print("Error select tagihan_verifikasi_update:", e)
+            return None
 
-# data = Tagihan_services.get_all_tagihan('yogaananda22')
-# print(data)

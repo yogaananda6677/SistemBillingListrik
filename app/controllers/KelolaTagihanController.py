@@ -1,7 +1,11 @@
+from PyQt5 import QtWidgets
 from PyQt5.QtWidgets import QMainWindow, QMessageBox, QTableWidgetItem, QWidget, QHBoxLayout, QPushButton
 from PyQt5.QtCore import Qt
 from app.views.Admin.tagihan_pelanggan import Ui_MainWindow
 from app.services.Tagihan_services import Tagihan_services
+from app.views.Admin.form_update_tagihan import Ui_FormUpdateTagihanDialog as FormUpdateTagihan
+from app.models.Tagihan import Tagihan
+from PyQt5.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QLineEdit, QComboBox, QMessageBox
 
 class KelolaTagihanController(QMainWindow):
 
@@ -34,7 +38,7 @@ class KelolaTagihanController(QMainWindow):
     def setupComboBoxes(self):
         self.ui.PickStatus.clear()
         self.ui.PickStatus.addItem("")
-        self.ui.PickStatus.addItem("SUDAH BAYAR")
+        self.ui.PickStatus.addItem("LUNAS")
         self.ui.PickStatus.addItem("BELUM BAYAR")
 
         self.ui.PickBulan.clear()
@@ -49,7 +53,6 @@ class KelolaTagihanController(QMainWindow):
     # -----------------------------------------------------------
     def loadTable(self):
         """Memuat data ke tabel dengan tombol aksi"""
-        print("DEBUG: loadTable() dipanggil")
         
         search = self.ui.InUsername.text()
         status = self.ui.PickStatus.currentText()
@@ -57,7 +60,6 @@ class KelolaTagihanController(QMainWindow):
         tahun   = self.ui.PickTahun.currentText()
 
         # Debug filter
-        print(f"Filter - Username: '{search}', Status: '{status}', Bulan: '{bulan}', Tahun: '{tahun}'")
 
         data = Tagihan_services.get_all_tagihan(
             username=search,
@@ -66,14 +68,12 @@ class KelolaTagihanController(QMainWindow):
             tahun=tahun
         )
 
-        print(f"DEBUG: Jumlah data yang diterima: {len(data)}")
         
         # Kosongkan tabel
         self.ui.tableWidget.setRowCount(0)
         
         # Isi data ke tabel
         for row_index, row in enumerate(data):
-            print(f"DEBUG: Memproses baris {row_index}: {row}")
             
             # Tambah baris baru
             self.ui.tableWidget.insertRow(row_index)
@@ -110,7 +110,9 @@ class KelolaTagihanController(QMainWindow):
                 self.ui.tableWidget.setItem(row_index, col, item)
             
             # Buat widget untuk kolom aksi (kolom 11)
+            username = row.get("username", "")
             id_tagihan = row.get("id_tagihan", "")
+
             if id_tagihan:
                 widget = QWidget()
                 layout = QHBoxLayout(widget)
@@ -134,7 +136,7 @@ class KelolaTagihanController(QMainWindow):
                     }
                 """)
                 # Gunakan lambda dengan argumen default
-                btn_update.clicked.connect(lambda checked, id=id_tagihan: self.updateData(id))
+                btn_update.clicked.connect(lambda checked, id=id_tagihan , username=username: self.updateData(id, username))
                 
                 # Tombol Hapus
                 btn_delete = QPushButton("Hapus")
@@ -160,17 +162,10 @@ class KelolaTagihanController(QMainWindow):
                 
                 # Set widget ke kolom 11
                 self.ui.tableWidget.setCellWidget(row_index, 11, widget)
-                
-                print(f"DEBUG: Tombol aksi dibuat untuk ID: {id_tagihan}")
         
-        print(f"DEBUG: Tabel selesai diisi dengan {len(data)} baris")
-        print(f"DEBUG: Jumlah kolom tabel: {self.ui.tableWidget.columnCount()}")
-        print(f"DEBUG: Jumlah baris tabel: {self.ui.tableWidget.rowCount()}")
-
     # -----------------------------------------------------------
     def deleteData(self, id_tagihan):
         """Menghapus data tagihan"""
-        print(f"DEBUG: deleteData() dipanggil untuk ID: {id_tagihan}")
         
         msg = QMessageBox.warning(
             self, "Konfirmasi",
@@ -191,15 +186,67 @@ class KelolaTagihanController(QMainWindow):
                 QMessageBox.critical(self, "Error", f"Terjadi kesalahan: {str(e)}")
 
     # -----------------------------------------------------------
-    def updateData(self, id_tagihan):
-        """Membuka form update tagihan"""
-        print(f"DEBUG: updateData() dipanggil untuk ID: {id_tagihan}")
+
+
+    def updateData(self, id_tagihan, username):
+        """Update data tagihan menggunakan QDialog (modal)"""
+        data = Tagihan_services.get_data_for_update(id_tagihan)
+        if not data:
+            QMessageBox.warning(self, "Gagal", "Gagal mengambil data tagihan")
+            return
+
+        bulan = str(data["bulan"])
+        tahun = str(data["tahun"])
+
+  
+        # Buat dialog
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Update Tagihan")
+        dialog.setModal(True)  # Modal dialog
         
-        # TODO: Implementasi form update
-        # Contoh: self.openUpdateForm(id_tagihan)
+        # Buat layout
+        layout = QVBoxLayout(dialog)
         
-        QMessageBox.information(
-            self, 
-            "Update Tagihan", 
-            f"Form update untuk tagihan ID: {id_tagihan}\n\nFitur ini belum diimplementasikan."
-        )
+        # Buat form di dalam dialog
+        update_form = FormUpdateTagihan()
+        update_form.setupUi(dialog)
+        
+        # Setup UI
+        update_form.InUsername.setVisible(False)
+        update_form.InUsername_2.setVisible(False)
+        
+        update_form.PickRole_2.addItems([str(i) for i in range(1,13)])
+        update_form.PickRole.addItems([str(i) for i in range(2020,2031)])
+        update_form.PickRole_2.setCurrentText(bulan)
+        update_form.PickRole.setCurrentText(tahun)
+        
+        # Connect tombol Back untuk reject dialog
+        update_form.BtnBack.clicked.connect(dialog.reject)
+        
+        def handle_submit():
+            new_bulan = update_form.PickRole_2.currentText()
+            new_tahun = update_form.PickRole.currentText()
+            # Cek duplikat
+            if Tagihan_services.tagihan_verivikasi_update(new_bulan, new_tahun, username):
+                QMessageBox.warning(dialog, "Error", "Tagihan sudah dibuat.")
+                return  # Hentikan proses update
+
+            
+            result = Tagihan.update_data(id_tagihan, new_bulan, new_tahun)
+
+        
+            if result:
+                QMessageBox.information(dialog, "Sukses", "Tagihan berhasil diupdate")
+                dialog.accept()
+                self.loadTable()
+            else:
+                QMessageBox.warning(dialog, "Gagal", "Gagal mengupdate data")
+        
+        update_form.BtnSubmit.clicked.connect(handle_submit)
+        
+        # Tampilkan dialog
+        dialog.exec_()
+
+
+
+    

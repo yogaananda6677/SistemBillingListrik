@@ -109,22 +109,22 @@ class Ui_MainWindow(object):
 "background-color: rgb(248, 228, 92);\n"
 "color: rgb(255, 255, 255);")
         self.BtnDaya.setObjectName("BtnDaya")
-        self.BtnProfil_4 = QtWidgets.QPushButton(self.centralwidget)
-        self.BtnProfil_4.setGeometry(QtCore.QRect(680, 410, 231, 101))
+        self.BtnViewPembayaran = QtWidgets.QPushButton(self.centralwidget)
+        self.BtnViewPembayaran.setGeometry(QtCore.QRect(540, 410, 231, 101))
         font = QtGui.QFont()
         font.setPointSize(16)
         font.setBold(True)
         font.setWeight(75)
-        self.BtnProfil_4.setFont(font)
-        self.BtnProfil_4.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
-        self.BtnProfil_4.setStyleSheet("border-radius:16px;\n"
+        self.BtnViewPembayaran.setFont(font)
+        self.BtnViewPembayaran.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.BtnViewPembayaran.setStyleSheet("border-radius:16px;\n"
 "border:1px solid grey;\n"
 "padding:15px 10px;\n"
 "background-color: rgb(248, 228, 92);\n"
 "color: rgb(255, 255, 255);")
-        self.BtnProfil_4.setObjectName("BtnProfil_4")
+        self.BtnViewPembayaran.setObjectName("BtnViewPembayaran")
         self.BtnDiskon = QtWidgets.QPushButton(self.centralwidget)
-        self.BtnDiskon.setGeometry(QtCore.QRect(400, 410, 231, 101))
+        self.BtnDiskon.setGeometry(QtCore.QRect(260, 410, 231, 101))
         font = QtGui.QFont()
         font.setPointSize(16)
         font.setBold(True)
@@ -137,6 +137,48 @@ class Ui_MainWindow(object):
 "background-color: rgb(248, 228, 92);\n"
 "color: rgb(255, 255, 255);")
         self.BtnDiskon.setObjectName("BtnDiskon")
+        self.BtViewPelanggan = QtWidgets.QPushButton(self.centralwidget)
+        self.BtViewPelanggan.setGeometry(QtCore.QRect(820, 410, 231, 101))
+        font = QtGui.QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        font.setWeight(75)
+        self.BtViewPelanggan.setFont(font)
+        self.BtViewPelanggan.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.BtViewPelanggan.setStyleSheet("border-radius:16px;\n"
+"border:1px solid grey;\n"
+"padding:15px 10px;\n"
+"background-color: rgb(248, 228, 92);\n"
+"color: rgb(255, 255, 255);")
+        self.BtViewPelanggan.setObjectName("BtViewPelanggan")
+        self.BtnKelolaDiskon = QtWidgets.QPushButton(self.centralwidget)
+        self.BtnKelolaDiskon.setGeometry(QtCore.QRect(400, 570, 231, 101))
+        font = QtGui.QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        font.setWeight(75)
+        self.BtnKelolaDiskon.setFont(font)
+        self.BtnKelolaDiskon.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.BtnKelolaDiskon.setStyleSheet("border-radius:16px;\n"
+"border:1px solid grey;\n"
+"padding:15px 10px;\n"
+"background-color: rgb(248, 228, 92);\n"
+"color: rgb(255, 255, 255);")
+        self.BtnKelolaDiskon.setObjectName("BtnKelolaDiskon")
+        self.BtnKelolaAdmin = QtWidgets.QPushButton(self.centralwidget)
+        self.BtnKelolaAdmin.setGeometry(QtCore.QRect(690, 570, 231, 101))
+        font = QtGui.QFont()
+        font.setPointSize(16)
+        font.setBold(True)
+        font.setWeight(75)
+        self.BtnKelolaAdmin.setFont(font)
+        self.BtnKelolaAdmin.setCursor(QtGui.QCursor(QtCore.Qt.PointingHandCursor))
+        self.BtnKelolaAdmin.setStyleSheet("border-radius:16px;\n"
+"border:1px solid grey;\n"
+"padding:15px 10px;\n"
+"background-color: rgb(248, 228, 92);\n"
+"color: rgb(255, 255, 255);")
+        self.BtnKelolaAdmin.setObjectName("BtnKelolaAdmin")
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QtWidgets.QMenuBar(MainWindow)
         self.menubar.setGeometry(QtCore.QRect(0, 0, 1357, 24))
@@ -157,8 +199,11 @@ class Ui_MainWindow(object):
         self.BtnTagihan.setText(_translate("MainWindow", "Kelola Tagihan"))
         self.BtnTarif.setText(_translate("MainWindow", "Kelola Tarif Listrik"))
         self.BtnDaya.setText(_translate("MainWindow", "Kelola Daya"))
-        self.BtnProfil_4.setText(_translate("MainWindow", "Lihat Pembayaran"))
+        self.BtnViewPembayaran.setText(_translate("MainWindow", "Lihat Pembayaran"))
         self.BtnDiskon.setText(_translate("MainWindow", "Kelola Diskon"))
+        self.BtViewPelanggan.setText(_translate("MainWindow", "Lihat Pelanggan"))
+        self.BtnKelolaDiskon.setText(_translate("MainWindow", "Kelola Pajak"))
+        self.BtnKelolaAdmin.setText(_translate("MainWindow", "Kelola Admin"))
 
 
 if __name__ == "__main__":

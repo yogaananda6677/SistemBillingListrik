@@ -26,6 +26,8 @@ class TagihanController:
 
         self.btn_update_tagihan = self.ui.BtnView
         self.btn_update_tagihan.clicked.connect(self.go_kelola_tagihan)
+        self.ui.BtnDelete.hide()
+        self.ui.BtnTagihan_3.hide()
 
         self.dialog = None
         self.selected_user = None
@@ -57,51 +59,65 @@ class TagihanController:
         self.dialog.raise_()
         self.dialog.activateWindow()
 
-        self.dialog.ui.BtnSearch.clicked.connect(self.search_username)
+        # self.dialog.ui.BtnSearch.clicked.connect(self.search_username)
+        self.dialog.ui.InUsername.hide()
+        self.dialog.ui.InUsername_2.hide()
+        self.dialog.ui.BtnSearch.hide()
         self.dialog.ui.BtnBack.clicked.connect(self.close_dialog)
         self.dialog.ui.BtnSubmit.clicked.connect(self.create_tagihan)
 
+    
 
 
 
-    def search_username(self):
-        username = self.dialog.get_username()
-        data = PelangganServices.find_pelanggan_by_username(username)
 
-        if data is None:
-            self.selected_user = None
-            QMessageBox.warning(self.dialog, "Tidak Ditemukan",
-                                f"Pelanggan dengan username '{username}' tidak ditemukan.")
-            return False
+    # def search_username(self):
+    #     username = self.dialog.get_username()
+    #     data = PelangganServices.find_pelanggan_by_username(username)
 
-        self.selected_user = data
+    #     if data is None:
+    #         self.selected_user = None
+    #         QMessageBox.warning(self.dialog, "Tidak Ditemukan",
+    #                             f"Pelanggan dengan username '{username}' tidak ditemukan.")
+    #         return False
 
-        QMessageBox.information(self.dialog, "Pelanggan Ditemukan",
-                                f"Data pelanggan ditemukan: {data.nama if hasattr(data, 'nama') else ''}")
+    #     self.selected_user = data
 
-        return True
+    #     QMessageBox.information(self.dialog, "Pelanggan Ditemukan",
+    #                             f"Data pelanggan ditemukan: {data.nama if hasattr(data, 'nama') else ''}")
+
+    #     return True
 
 
     def create_tagihan(self):
-        if self.selected_user is None:
-            QMessageBox.warning(self.dialog, "Error", "Silakan cari username terlebih dahulu.")
-            return False
+        # if self.selected_user is None:
+        #     QMessageBox.warning(self.dialog, "Error", "Silakan cari username terlebih dahulu.")
+        #     return False
 
         data = self.get_data_create_tagihan()
-        username = data["username"]
-        kwh_baru = int(data["kwh_terakhir"])
+        # username = data["username"]
+        # kwh_baru = int(data["kwh_terakhir"])
 
-        if not self.cek_tagihan(kwh_baru, username):
-            return False
+        # if not self.cek_tagihan(kwh_baru, username):
+        #     return False
 
         bulan = int(data["bulan"])
         tahun = int(data["tahun"])
-        Tagihan_services.create_tagihan(username, kwh_baru, bulan, tahun)
+
+        if Tagihan_services.tagihan_verivikasi(bulan, tahun):
+            QMessageBox.warning(self.dialog, "Error", "Tagihan sudah dibuat.")
+            return False
+        
+        Tagihan_services.generate_all_tagihan( bulan, tahun)
+
 
         QMessageBox.information(self.dialog, "Tagihan Dibuat",
-                                f"Tagihan untuk {username} pada bulan {bulan}/{tahun} telah dibuat.")
-        self.dialog.ui.InUsername.clear()
-        self.dialog.ui.InUsername_2.clear()
+                                f"Tagihan  pada bulan {bulan}/{tahun} telah dibuat.")
+        # self.dialog.ui.InUsername.clear()
+        # self.dialog.ui.InUsername_2.clear()
+        # self.dialog.ui.InUsername.isVisible(False)
+        # self.dialog.ui.InUsername_2.isVisible(False)
+        # self.dialog.ui.BtnSearch.isVisible(False)
         self.dialog.ui.PickRole.setCurrentIndex(0)
         self.dialog.ui.PickRole_2.setCurrentIndex(0)
         self.selected_user = None
@@ -112,17 +128,17 @@ class TagihanController:
         return self.dialog.get_basic_data()
 
 
-    def cek_tagihan(self, kwh_baru, username):
-        kwh_awal = Tagihan_services.cek_kwh_terakhir(username)
-        if kwh_awal is None:
-            QMessageBox.warning(self.dialog, "KWh Tidak Valid",
-                                f"KWh terakhir untuk {username} tidak ditemukan.")
-            return False
-        if kwh_awal >= kwh_baru:
-            QMessageBox.warning(self.dialog, "KWh Tidak Valid",
-                                f"KWh baru ({kwh_baru}) harus lebih besar dari KWh terakhir ({kwh_awal}).")
-            return False
-        return True
+    # def cek_tagihan(self, kwh_baru, username):
+    #     kwh_awal = Tagihan_services.cek_kwh_terakhir(username)
+    #     if kwh_awal is None:
+    #         QMessageBox.warning(self.dialog, "KWh Tidak Valid",
+    #                             f"KWh terakhir untuk {username} tidak ditemukan.")
+    #         return False
+    #     if kwh_awal >= kwh_baru:
+    #         QMessageBox.warning(self.dialog, "KWh Tidak Valid",
+    #                             f"KWh baru ({kwh_baru}) harus lebih besar dari KWh terakhir ({kwh_awal}).")
+    #         return False
+    #     return True
     
 
     # ======= UPDATE TAGIHAN =======

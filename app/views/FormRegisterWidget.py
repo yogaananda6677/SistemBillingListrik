@@ -9,7 +9,7 @@ class FormRegister(QWidget):
 
     def get_basic_data(self):
         return {
-            "role": self.ui.PickRole.currentText(),
+            "role": 'pelanggan',
             "nama": self.ui.InNama.text(),
             "email": self.ui.InEmail.text(),
             "username": self.ui.InUsername.text(),

@@ -38,7 +38,6 @@ class UserServices:
         else:
             return None
         
-        # print(Session.get_user())
 
     @staticmethod
     def cek_username(username):
@@ -48,10 +47,3 @@ class UserServices:
         
         return True
 
-
-    
-
-
-        
-# test = UserServices.find_by_username("test4")
-# print(test)

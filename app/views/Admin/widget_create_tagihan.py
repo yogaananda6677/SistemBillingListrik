@@ -7,13 +7,11 @@ class FormCreateTagihan(QWidget):
         self.ui = Ui_FormCreateTagihan()
         self.ui.setupUi(self)
 
-    def get_username(self):
-        return self.ui.InUsername.text()
+    # def get_username(self):
+    #     return self.ui.InUsername.text()
 
     def get_basic_data(self):
         return {
-            "username": self.ui.InUsername.text(),
-            "kwh_terakhir": self.ui.InUsername_2.text(),
             "bulan": self.ui.PickRole_2.currentText(),
             "tahun": self.ui.PickRole.currentText()
         }

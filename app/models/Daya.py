@@ -47,7 +47,7 @@ class Daya:
             return False
         
     @staticmethod
-    def select_all():
+    def get_all_data():
         try:
             cursor = Database.get_cursor()
             sql = "SELECT * FROM daya"
@@ -64,7 +64,84 @@ class Daya:
             cursor = Database.get_cursor()
             sql = "SELECT * FROM daya WHERE jenis_daya = %s"
             cursor.execute(sql, (jenis,))
-            return cursor.fetchall()
+            return cursor.fetchone()
         except Exception as e:
             print("Error fetching daya filtered:", e)
+            return []
+        
+    @staticmethod
+    def get_by_id(id_daya):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT * FROM daya WHERE id_daya = %s"
+            cursor.execute(sql, (id_daya,))
+            return cursor.fetchall()
+        except Exception as e:
+            print("Error fetching daya by ID:", e)
+            return None
+
+    @staticmethod
+    def get_daya_belum_ada_tarif():
+        try:
+            cursor = Database.get_cursor()
+            # Logika: Gabungkan Daya dengan Tarif.
+            # Jika di tabel Tarif hasilnya NULL (kosong), berarti daya itu belum dipakai.
+            sql = """
+            SELECT d.id_daya, d.daya, d.jenis_daya
+            FROM daya d
+            LEFT JOIN tarif_listrik t ON d.id_daya = t.id_daya
+            WHERE t.id_tarif IS NULL
+            """
+            cursor.execute(sql)
+            results = cursor.fetchall()
+
+            return results
+            
+        except Exception as e:
+            print("Error fetching unused daya:", e)
+            return []
+        
+
+    @staticmethod
+    def get_daya_belum_ada_diskon():
+        try:
+            cursor = Database.get_cursor()
+            # Logika: Gabungkan Daya dengan Tarif.
+            # Jika di tabel Tarif hasilnya NULL (kosong), berarti daya itu belum dipakai.
+            sql = """
+            SELECT d.id_daya, d.daya, d.jenis_daya
+            FROM daya d
+            LEFT JOIN diskon t ON d.id_daya = t.id_daya
+            WHERE t.id_diskon IS NULL AND
+            jenis_daya = 'subsidi'
+            """
+            cursor.execute(sql)
+            results = cursor.fetchall()
+
+            return results
+            
+        except Exception as e:
+            print("Error fetching unused daya:", e)
+            return []
+        
+    @staticmethod
+    def get_daya_belum_ada_pajak():
+        try:
+            cursor = Database.get_cursor()
+            # Logika: Gabungkan Daya dengan Tarif.
+            # Jika di tabel Tarif hasilnya NULL (kosong), berarti daya itu belum dipakai.
+            sql = """
+            SELECT d.id_daya, d.daya, d.jenis_daya
+            FROM daya d
+            LEFT JOIN pajak t ON d.id_daya = t.id_daya
+            WHERE t.id_pajak IS NULL AND
+            jenis_daya = 'non-subsidi'
+            """
+            cursor.execute(sql)
+            results = cursor.fetchall()
+
+            return results
+            
+        except Exception as e:
+            print("Error fetching unused daya:", e)
             return []

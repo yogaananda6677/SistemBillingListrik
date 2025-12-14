@@ -20,13 +20,13 @@ class Pajak:
             return None
         
     @staticmethod
-    def update_data(id_pajak, id_daya, pajak):
+    def update_data(pajak ,id_pajak):
         try:
             cursor = Database.get_cursor()
             sql = """UPDATE pajak 
-                    SET id_daya = %s, pajak = %s
+                    SET pajak = %s
                     WHERE id_pajak = %s"""
-            cursor.execute(sql, (id_daya, pajak, id_pajak))
+            cursor.execute(sql, (pajak, id_pajak))
             Database.commit()
 
             return cursor.rowcount > 0  # True jika ada row yang ter-update
@@ -56,5 +56,26 @@ class Pajak:
         except Exception as e:
             print("Error fetching all pajak:", e)
             return None
+        
+    @staticmethod
+    def get_all_data():
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_pajak, concat(d.daya , '-' ,d.jenis_daya) AS daya, pajak FROM pajak t, daya d WHERE t.id_daya = d.id_daya "
+            cursor.execute(sql)
+            return cursor.fetchall()
+        except Exception as e:
+            print("Error fetching all pajak:", e)
+            return None
 
+    @staticmethod
+    def get_by_id(id_pajak):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_pajak, concat(d.daya , '-' ,d.jenis_daya) AS daya, pajak FROM pajak t, daya d WHERE t.id_daya = d.id_daya AND t.id_pajak = %s"
+            cursor.execute(sql, (id_pajak,))
+            return cursor.fetchone()
+        except Exception as e:
+            print("Error fetching pajak by id:", e)
+            return None
 

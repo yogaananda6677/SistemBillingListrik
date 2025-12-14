@@ -148,6 +148,10 @@ class Ui_MainWindow(object):
         self.retranslateUi(MainWindow)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
+
+        self.BtnPerubahan.hide()
+        self.BtnProfil.hide()
+
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
         MainWindow.setWindowTitle(_translate("MainWindow", "DashboardPelanggan"))
@@ -156,7 +160,7 @@ class Ui_MainWindow(object):
         self.BtnProfil.setText(_translate("MainWindow", "Profil"))
         self.label_6.setText(_translate("MainWindow", "Bayar lebih cepat dengan BillingListrik"))
         self.BtnViewTagihan.setText(_translate("MainWindow", "Lihat Tagihan"))
-        self.BtnBayarTagihan.setText(_translate("MainWindow", "Bayar Tagihan"))
+        self.BtnBayarTagihan.setText(_translate("MainWindow", "Riwayat Pembayaran"))
         self.BtnPerubahan.setText(_translate("MainWindow", "Ajukan Perubahan"))
 
 

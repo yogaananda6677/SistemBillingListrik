@@ -220,10 +220,10 @@ color: rgb(255, 255, 255);</string>
      <string>Kelola Daya</string>
     </property>
    </widget>
-   <widget class="QPushButton" name="BtnProfil_4">
+   <widget class="QPushButton" name="BtnViewPembayaran">
     <property name="geometry">
      <rect>
-      <x>680</x>
+      <x>540</x>
       <y>410</y>
       <width>231</width>
       <height>101</height>
@@ -253,7 +253,7 @@ color: rgb(255, 255, 255);</string>
    <widget class="QPushButton" name="BtnDiskon">
     <property name="geometry">
      <rect>
-      <x>400</x>
+      <x>260</x>
       <y>410</y>
       <width>231</width>
       <height>101</height>
@@ -278,6 +278,96 @@ color: rgb(255, 255, 255);</string>
     </property>
     <property name="text">
      <string>Kelola Diskon</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="BtViewPelanggan">
+    <property name="geometry">
+     <rect>
+      <x>820</x>
+      <y>410</y>
+      <width>231</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-radius:16px;
+border:1px solid grey;
+padding:15px 10px;
+background-color: rgb(248, 228, 92);
+color: rgb(255, 255, 255);</string>
+    </property>
+    <property name="text">
+     <string>Lihat Pelanggan</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="BtnKelolaDiskon">
+    <property name="geometry">
+     <rect>
+      <x>400</x>
+      <y>570</y>
+      <width>231</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-radius:16px;
+border:1px solid grey;
+padding:15px 10px;
+background-color: rgb(248, 228, 92);
+color: rgb(255, 255, 255);</string>
+    </property>
+    <property name="text">
+     <string>Kelola Pajak</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="BtnKelolaAdmin">
+    <property name="geometry">
+     <rect>
+      <x>690</x>
+      <y>570</y>
+      <width>231</width>
+      <height>101</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>16</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="cursor">
+     <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-radius:16px;
+border:1px solid grey;
+padding:15px 10px;
+background-color: rgb(248, 228, 92);
+color: rgb(255, 255, 255);</string>
+    </property>
+    <property name="text">
+     <string>Kelola Admin</string>
     </property>
    </widget>
   </widget>

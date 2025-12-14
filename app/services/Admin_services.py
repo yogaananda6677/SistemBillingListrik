@@ -48,8 +48,45 @@ class AdminServices:
         AdminC = Admin.from_database(data)
 
         return AdminC.delete_data()
+    
 
-# print(AdminServices.find_admin_by_username('yoga123'))
-# AdminServices.create_admin('yoga12121212' , 'yoga' , 'yoga ananda' , 'yoga@gmail ooioi' , 'admin' , 'pegawai')
-# AdminServices.update_admin('yoga123' , 'della' , 'yoga ganteng' , 'della@gmail ooioi'  , 'boss')
-# AdminServices.delete_admin('yoga123')
+    staticmethod
+    def get_all_admins():
+        try:
+            cursor = Database.get_cursor()
+            # Join users dan admin untuk ambil data lengkap
+            sql = """
+                SELECT u.id_users, u.nama, u.username, u.email, a.jabatan 
+                FROM users u
+                JOIN admin a ON u.id_users = a.id_user
+                WHERE u.role = 'admin'
+                ORDER BY u.id_users ASC
+            """
+            cursor.execute(sql)
+            # Mengembalikan list of dictionaries
+            results = cursor.fetchall()
+            return results
+        except Exception as e:
+            print("Error fetching all admins:", e)
+            return []
+
+    @staticmethod
+    def search_admins(keyword):
+        try:
+            cursor = Database.get_cursor()
+            search_pattern = f"%{keyword}%"
+            sql = """
+                SELECT u.id_users, u.nama, u.username, u.email, a.jabatan 
+                FROM users u
+                JOIN admin a ON u.id_users = a.id_user
+                WHERE u.role = 'admin' 
+                AND (u.nama LIKE %s OR u.username LIKE %s OR u.email LIKE %s)
+            """
+            val = (search_pattern, search_pattern, search_pattern)
+            cursor.execute(sql, val)
+            
+            results = cursor.fetchall()
+            return results
+        except Exception as e:
+            print("Error searching admins:", e)
+            return []

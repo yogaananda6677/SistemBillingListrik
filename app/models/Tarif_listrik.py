@@ -20,13 +20,13 @@ class TarifListrik:
             return None
         
     @staticmethod
-    def update_data(id_daya, hargaPerKwh_baru):
+    def update_data(hargaPerKwh_baru , id_tarif):
         try:
             cursor = Database.get_cursor()
             sql = """UPDATE tarif_listrik 
                     SET hargaPerKwh = %s 
-                    WHERE id_daya = %s"""
-            cursor.execute(sql, (hargaPerKwh_baru, id_daya))
+                    WHERE id_tarif = %s"""
+            cursor.execute(sql, (hargaPerKwh_baru, id_tarif))
             Database.commit()
 
             return cursor.rowcount > 0  # True jika ada row yang ter-update
@@ -48,13 +48,25 @@ class TarifListrik:
         
     @staticmethod
     def select_all():
-        try:
+        try:    
             cursor = Database.get_cursor()
-            sql = "SELECT * FROM tarif_listrik"
+            sql = "SELECT id_tarif, concat(d.daya , '-' ,d.jenis_daya) AS daya, hargaPerKwh FROM tarif_listrik t, daya d WHERE t.id_daya = d.id_daya "
             cursor.execute(sql)
             return cursor.fetchall()
         except Exception as e:
             print("Error fetching all tarif listrik:", e)
+            return None
+        
+
+    @staticmethod
+    def get_by_id(id_tarif):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_tarif, concat(d.daya , '-' ,d.jenis_daya) AS daya, hargaPerKwh FROM tarif_listrik t, daya d WHERE t.id_daya = d.id_daya AND t.id_tarif = %s"
+            cursor.execute(sql, (id_tarif,))
+            return cursor.fetchone()
+        except Exception as e:
+            print("Error fetching tarif listrik by id:", e)
             return None
 
 

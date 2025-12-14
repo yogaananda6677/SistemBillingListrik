@@ -301,6 +301,8 @@ class Ui_MainWindow(object):
 
                     # Kolom 11 = aksi
                     id_tagihan = row_data[0] if row_data else ""
+                    kwh_terakhir = row_data[4] if row_data else ""
+                    periode = row_data[9]if row_data else ""
                     
                     widget = QtWidgets.QWidget()
                     layout = QtWidgets.QHBoxLayout(widget)
@@ -322,7 +324,7 @@ class Ui_MainWindow(object):
                         }
                     """)
                     # Gunakan lambda dengan argumen default untuk menghindari late binding
-                    btn_update.clicked.connect(lambda checked, id=id_tagihan: self.updateRow(id))
+                    btn_update.clicked.connect(lambda checked, id=id_tagihan: self.updateRow(id, kwh_terakhir, periode))
 
                     btn_delete = QtWidgets.QPushButton("Hapus")
                     btn_delete.setFixedSize(80, 30)
@@ -364,13 +366,13 @@ class Ui_MainWindow(object):
             # Refresh tabel setelah delete
             self.loadTable()
 
-    def updateRow(self, id_tagihan):
+    def updateRow(self, id_tagihan, kwh_terakhir, periode):
         """Menangani klik tombol update"""
         if hasattr(self, 'controller'):
             # Panggil method update di controller
             # Anda perlu menambahkan method ini di controller
-            print(f"Update tagihan dengan ID: {id_tagihan}")
-            self.controller.updateTagihan(id_tagihan)
+            print(f"Update tagihan dengan ID: {id_tagihan , kwh_terakhir , periode}")
+            self.controller.updateTagihan(id_tagihan, kwh_terakhir, periode)
 
 
 

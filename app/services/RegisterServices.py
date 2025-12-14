@@ -38,12 +38,3 @@ class RegisterService:
         """
         return self.data
 
-    # def save_to_db(self):
-    #     """
-    #     Simpan data ke database
-    #     Contoh: panggil model UserModel / PelangganModel
-    #     """
-    #     from models.user_model import UserModel  # contoh model
-    #     # insert ke database (UserModel bisa handle role berbeda)
-    #     UserModel.insert(self.data)
-    #     print("Data berhasil disimpan ke database:", self.data)

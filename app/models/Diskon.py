@@ -20,13 +20,13 @@ class Diskon:
             return None
         
     @staticmethod
-    def update_data(id_diskon, id_daya, diskon):
+    def update_data(diskon, id_diskon):
         try:
             cursor = Database.get_cursor()
             sql = """UPDATE diskon 
-                    SET id_daya = %s, diskon = %s
+                    SET diskon = %s
                     WHERE id_diskon = %s"""                     
-            cursor.execute(sql, (id_daya, diskon, id_diskon))
+            cursor.execute(sql, (diskon, id_diskon))
             Database.commit()
 
             return cursor.rowcount > 0  # True jika ada row yang ter-update
@@ -56,5 +56,26 @@ class Diskon:
         except Exception as e:
             print("Error fetching all diskon:", e)
             return None
+        
+    @staticmethod
+    def get_all_data():
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_diskon, concat(d.daya , '-' ,d.jenis_daya) AS daya, diskon FROM diskon t, daya d WHERE t.id_daya = d.id_daya "
+            cursor.execute(sql)
+            return cursor.fetchall()
+        except Exception as e:
+            print("Error fetching all diskon:", e)
+            return None
 
+    @staticmethod
+    def get_by_id(id_diskon):
+        try:
+            cursor = Database.get_cursor()
+            sql = "SELECT id_diskon, concat(d.daya , '-' ,d.jenis_daya) AS daya, diskon FROM diskon t, daya d WHERE t.id_daya = d.id_daya AND t.id_diskon = %s"
+            cursor.execute(sql, (id_diskon,))
+            return cursor.fetchone()
+        except Exception as e:
+            print("Error fetching diskon by id:", e)
+            return None
 

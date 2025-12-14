@@ -19,6 +19,26 @@ class TarifListrikServices:
         except Exception as e:
             print("Error fetching tarif by id_tarif:", e)
             return None 
-        
+    
+    @staticmethod
+    def check_daya_exists(id_daya):
+        try:
+            cursor = Database.get_cursor()
+            # Cukup cek apakah ada baris yang punya id_daya tersebut
+            sql = "SELECT id_tarif FROM tarif_listrik WHERE id_daya = %s"
+            cursor.execute(sql, (id_daya,))
+            
+            # Menggunakan fetchone() lebih hemat memori daripada fetchall()
+            result = cursor.fetchone()
+            
+            # Jika result ada isinya (tidak None), berarti SUDAH ADA (True)
+            if result:
+                return True
+            else:
+                return False
+                
+        except Exception as e:
+            print("Error check daya exists:", e)
+            return False
     # def hitung_tarif(tagihan, tarif):
     #     return tagihan * tarif
